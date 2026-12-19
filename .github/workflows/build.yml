@@ -15,6 +15,7 @@ jobs:
       - run: |
           unzip -q UltraClient-fabric-1.20.1.zip
           cd ultraclient
+          sed -i 's/net.minecraft.entity.mob.PassiveEntity/net.minecraft.entity.passive.PassiveEntity/' src/main/java/dev/ultra/util/Util.java
           gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
